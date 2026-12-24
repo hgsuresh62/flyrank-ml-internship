@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An evidence-based study of content prioritisation using rule-based scoring, machine learning and client-grouped validation.">
+<title>Evidence-Based Content Prioritisation | Research Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212b;--muted:#5e6b76;--line:#dfe5e8;--paper:#fbfcfa;--accent:#176b62;--soft:#eaf3f0;--max:1080px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}.top{border-bottom:1px solid var(--line);background:#fff}
+.topinner{max-width:var(--max);margin:auto;padding:15px 26px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.top a{font-size:13px;text-decoration:none;font-weight:600}
+main{max-width:var(--max);margin:auto;padding:58px 26px 90px}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+h1,h2,h3{line-height:1.2}h1{font:600 clamp(38px,6vw,66px)/1.08 Newsreader,Georgia,serif;max-width:900px;letter-spacing:-.025em;margin:18px 0}
+.subtitle{font-size:19px;color:var(--muted);max-width:800px;margin:0 0 28px}
+.meta{display:flex;gap:10px 24px;flex-wrap:wrap;color:var(--muted);font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin:28px 0 42px}
+.abstract{background:var(--soft);padding:25px 28px;border-left:4px solid var(--accent);border-radius:3px;margin:34px 0 56px}
+.abstract h2{font:600 25px Newsreader,Georgia,serif;margin:0 0 10px}.abstract p{margin:0}
+section{padding:35px 0;border-top:1px solid var(--line)}section h2{font:600 34px Newsreader,Georgia,serif;margin:0 0 18px}h3{font-size:19px;margin:28px 0 10px}p{margin:10px 0 16px}
+.lede{font-size:18px;color:#34424d}.callout{border:1px solid var(--line);padding:17px 20px;background:#fff;border-radius:8px;margin:20px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.metric{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}.metric strong{display:block;font:600 31px Newsreader,Georgia,serif;color:var(--accent)}.metric span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:18px 0 24px;background:#fff;font-size:14px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#f0f4f2;font-weight:700}td:last-child,th:last-child{text-align:right}
+figure{margin:24px 0 30px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}figure img{display:block;width:100%;height:auto}figcaption{font-size:13px;color:var(--muted);padding:10px 5px 2px}
+.note{font-size:13px;color:var(--muted)}ul,ol{padding-left:23px}li{margin:7px 0}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.footer{border-top:1px solid var(--line);margin-top:50px;padding-top:25px;color:var(--muted);font-size:13px}
+@media(max-width:700px){main{padding:38px 18px 60px}.topinner{padding:13px 18px}.metrics{grid-template-columns:1fr}.abstract{padding:20px}table{font-size:12px}th,td{padding:9px 8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topinner"><div class="brand">Research paper · Machine learning</div><a href="https://github.com/hgsuresh62/flyrank-ml-internship">View research repository ↗</a></div></header>
+<main>
+<div class="kicker">FlyRank AI · Machine Learning Internship · Lane 2</div>
+<h1>Evidence-Based Content Prioritisation Using Rule-Based Scoring and Machine Learning</h1>
+<p class="subtitle">An exploratory study of content performance trends, review prioritisation and model generalisation across previously unseen clients.</p>
+<div class="meta"><span>Research track: Refresh / Content Opportunity Scoring</span><span>Evidence window: March 2026 baseline snapshot</span><span>Study type: Observational and predictive</span></div>
+
+<div class="abstract"><h2>Abstract</h2>
+<p>This study investigates how historical content characteristics and search-performance signals can support content prioritisation and the analysis of observed performance trends. It combines a rule-based content action baseline developed using 176,738 content-page records from the FlyRank internship warehouse with exploratory machine-learning experiments using a separate anonymised dataset of 30,000 content records. A Random Forest classifier was evaluated against a majority-class baseline, with Macro F1 used to assess performance across five imbalanced trend categories. The ten-feature model achieved a test Macro F1 of 0.2508, while client-grouped validation of the reduced model achieved 0.2381, highlighting the importance of validation design when assessing generalisation to previously unseen clients. The resulting framework is intended to support human-reviewed content prioritisation; the findings are observational and do not establish that any content action will cause improved search performance.</p></div>
+
+<section id="introduction"><h2>1. Introduction and research question</h2>
+<p class="lede">Which content pages should be reviewed first for refresh, expansion, protection, pruning or monitoring?</p>
+<p>Content teams need a transparent way to identify pages that merit attention. This study examines whether historical content characteristics and search-performance signals can help identify different observed performance trends, and how reliably a machine-learning model can generalise these patterns to previously unseen clients.</p>
+<p>The objective is to combine a rule-based prioritisation baseline with exploratory trend classification and validation. The intended output is decision support for SEO analysts and content strategists, not an autonomous content-management system.</p>
+</section>
+
+<section id="data"><h2>2. Data</h2>
+<h3>2.1 Two datasets for two analytical tasks</h3>
+<p>The study uses two distinct anonymised datasets supplied through the FlyRank ML Internship programme. They support different experiments and are not treated as one common evaluation dataset.</p>
+<table><thead><tr><th>Dataset A · Week 4 baseline</th><th>Scope</th></tr></thead><tbody>
+<tr><td>Warehouse release</td><td>v20260703</td></tr><tr><td>Tables</td><td><code>fact_content_daily_performance</code>, <code>dim_content</code>, <code>dim_clients</code></td></tr><tr><td>Reporting period / snapshot</td><td>1–31 March 2026 / 31 March 2026</td></tr><tr><td>Analysed records</td><td>176,738 content-page records</td></tr><tr><td>Unique clients</td><td>47</td></tr></tbody></table>
+<table><thead><tr><th>Dataset B · Weeks 5–6 machine learning</th><th>Scope</th></tr></thead><tbody>
+<tr><td>Dataset file</td><td><code>content_refresh_anonymized.csv</code></td></tr><tr><td>Records / columns</td><td>30,000 / 44</td></tr><tr><td>Unique clients</td><td>32</td></tr><tr><td>Unit of analysis</td><td>One pseudonymised content item per row</td></tr></tbody></table>
+<h3>2.2 Preparation and privacy</h3>
+<p>Identifiers were retained only for joining, grouping and record identification, not as predictive features. Position-dependent baseline calculations excluded records with unavailable average-position information (1,434 records). Content-update dates later than the baseline snapshot were excluded from historical freshness calculations. For machine learning, future-derived trend information and direct target-related fields were excluded to reduce leakage risk.</p>
+<p>Only aggregated findings are presented here. Private client names, website URLs, raw search queries, access tokens and identifying information are not included.</p>
+</section>
+
+<section id="method"><h2>3. Methodology</h2>
+<h3>3.1 Target and features</h3>
+<p>The machine-learning target, <code>trend_direction</code>, contains five observed categories: Down, Stable, Up, New and Flat. Down represents an impressions decline greater than 20%; Stable represents a change within the defined −20% to +20% interval; Up represents an increase of at least 20%; New represents zero impressions in the previous 30-day period and positive impressions in the latest period; Flat represents zero impressions in both periods.</p>
+<table><thead><tr><th>Target category</th><th>Records</th><th>Share</th></tr></thead><tbody>
+<tr><td>Down</td><td>16,262</td><td>54.21%</td></tr><tr><td>Stable</td><td>5,962</td><td>19.87%</td></tr><tr><td>Up</td><td>4,388</td><td>14.63%</td></tr><tr><td>New</td><td>2,236</td><td>7.45%</td></tr><tr><td>Flat</td><td>1,152</td><td>3.84%</td></tr></tbody></table>
+<p>The initial ten-feature model used search volume, competition, CPC, content type, main intent, word count, character count, content age, days since last update and freshness tier. Numerical missing values were median-imputed; categorical missing values were most-frequent-imputed and categorical features were one-hot encoded.</p>
+<h3>3.2 Model and validation</h3>
+<p>A Random Forest classifier was compared with a majority-class <code>DummyClassifier</code>. The initial configuration used 300 trees, maximum depth 15, minimum split size 10, minimum leaf size 5, balanced subsample class weighting and random state 42. Macro F1 was emphasised because the five target categories were imbalanced.</p>
+<p>An 80/20 <code>GroupShuffleSplit</code> used client ID as the grouping variable: 23,837 training records from 25 clients and 6,163 test records from 7 previously unseen clients, with zero client overlap. A reduced-feature model was also examined using permutation importance and five-fold <code>GroupKFold</code>.</p>
+<div class="callout"><strong>Leakage and interpretation note.</strong> The reduced-feature experiment reused the same held-out test set as the initial feature experiment. It is exploratory, not an independent final test estimate. The model classifies observed trend categories; it does not establish causal effects.</div>
+</section>
+
+<section id="results"><h2>4. Results</h2>
+<h3>4.1 Week 4 · Rule-based baseline</h3>
+<div class="metrics"><div class="metric"><strong>176,738</strong><span>Content-page records</span></div><div class="metric"><strong>72.14%</strong><span>Assigned MONITOR</span></div><div class="metric"><strong>24.26%</strong><span>Review for expansion</span></div></div>
+<table><thead><tr><th>Recommended action</th><th>Records</th><th>Share</th></tr></thead><tbody>
+<tr><td>MONITOR</td><td>127,494</td><td>72.14%</td></tr><tr><td>REVIEW_FOR_EXPANSION</td><td>42,878</td><td>24.26%</td></tr><tr><td>PROTECT</td><td>6,366</td><td>3.60%</td></tr><tr><td><strong>Total</strong></td><td><strong>176,738</strong></td><td><strong>100%</strong></td></tr></tbody></table>
+<figure><img src="assets/baseline_action_distribution.png" alt="Distribution of baseline recommended content actions"><figcaption>Figure 1. Distribution of rule-based baseline action categories. No records received REVIEW_FOR_REFRESH in the executed baseline output.</figcaption></figure>
+<figure><img src="assets/baseline_score_distribution.png" alt="Distribution of baseline content action scores"><figcaption>Figure 2. Distribution of baseline scores. Scores reflect the predefined scoring criteria, not guaranteed future search performance.</figcaption></figure>
+<h3>4.2 Week 5 · Model comparison</h3>
+<table><thead><tr><th>Model</th><th>Feature set</th><th>Test Macro F1</th></tr></thead><tbody>
+<tr><td>Majority-class baseline</td><td>No predictive features</td><td>0.1353</td></tr><tr><td>Random Forest</td><td>10 features</td><td><strong>0.2508</strong></td></tr><tr><td>Random Forest</td><td>5 features</td><td>0.2352</td></tr><tr><td>Random Forest</td><td>3 features</td><td>0.2381</td></tr></tbody></table>
+<figure><img src="assets/week5_model_macro_f1_comparison.png" alt="Week 5 model comparison by Macro F1"><figcaption>Figure 3. Week 5 test Macro F1 comparison. The ten-feature Random Forest achieved the highest score.</figcaption></figure>
+<p>The ten-feature Random Forest achieved the highest test Macro F1 (0.2508), compared with 0.1353 for the majority-class baseline. The reduced three-feature model achieved 0.2381. Five-fold client-grouped validation of the reduced model produced mean Macro F1 of 0.2242 (standard deviation 0.0203) and mean balanced accuracy of 0.2915, compared with majority-baseline mean Macro F1 of 0.1399.</p>
+<h3>4.3 Week 6 · Validation strategy</h3>
+<table><thead><tr><th>Validation strategy</th><th>Accuracy</th><th>Balanced accuracy</th><th>Macro F1</th></tr></thead><tbody>
+<tr><td>Random row split</td><td>0.4273</td><td>0.4956</td><td>0.4007</td></tr><tr><td>Client-grouped split</td><td>0.2969</td><td>0.2541</td><td>0.2381</td></tr></tbody></table>
+<figure><img src="assets/week6_validation_comparison.png" alt="Week 6 validation metrics comparing random row split and client-grouped split"><figcaption>Figure 4. Validation metrics under random row-based and client-grouped splits. The grouped split held out seven clients unseen during training.</figcaption></figure>
+<p>Performance decreased under client-grouped validation. This indicates that evaluation on previously unseen clients is more challenging and that random row-based validation may overestimate performance for the intended unseen-client setting. The Week 6 random split is a diagnostic comparison; the original Week 5 experiment already used grouped splitting.</p>
+<h3>4.4 Overall interpretation</h3>
+<p>The rule-based baseline provides transparent content-action prioritisation. The Random Forest experiments performed above the majority-class classification baseline, but overall classification performance remained limited. The validation audit showed that reported performance depends materially on the split design. Week 4 action scores and Week 5 trend-classification metrics address different objectives and must not be directly compared.</p>
+</section>
+
+<section id="limitations"><h2>5. Limitations and honest framing</h2>
+<ul>
+<li><strong>Modest classification performance:</strong> Macro F1 remains limited across five imbalanced classes.</li>
+<li><strong>Client generalisation:</strong> Performance decreased on previously unseen clients; results do not establish equal performance for every new client.</li>
+<li><strong>Data limitations:</strong> Missing measurements, client-level data availability and content differences may affect observed patterns.</li>
+<li><strong>Feature selection:</strong> The reduced-feature experiment reused the held-out test set and is exploratory.</li>
+<li><strong>No causal claims:</strong> The analysis does not show that refreshing, expanding or changing a page causes search-performance improvement.</li>
+<li><strong>Operational limitations:</strong> Recommendations require human interpretation, business context and verification.</li>
+</ul>
+<p>Future work should investigate temporal validation, nested grouped validation, additional clients and longer observation windows, improved minority-class classification, and evaluation of actual content-review decisions and subsequent outcomes.</p>
+</section>
+
+<section id="recommendations"><h2>6. Ranked recommendations and action playbook</h2>
+<p>The Week 4 playbook translates content and search-performance signals into review priorities. These are decision-support suggestions, not automatic content changes.</p>
+<table><thead><tr><th>Priority category</th><th>Records</th><th>Review focus</th></tr></thead><tbody>
+<tr><td>MONITOR</td><td>127,494 (72.14%)</td><td>Collect more evidence or reassess when new signals become available.</td></tr>
+<tr><td>REVIEW_FOR_EXPANSION</td><td>42,878 (24.26%)</td><td>Assess missing topics, search-intent coverage and content depth.</td></tr>
+<tr><td>PROTECT</td><td>6,366 (3.60%)</td><td>Check content accuracy, relevance and potential ranking risks.</td></tr></tbody></table>
+<h3>Reason codes</h3>
+<ul><li><strong>INSUFFICIENT_SEARCH_VOLUME:</strong> Insufficient impressions to support a confident content action.</li><li><strong>MONITOR_NO_CLEAR_OPPORTUNITY:</strong> No qualifying expansion or protection condition was identified.</li><li><strong>POSITION_EXPANSION_OPPORTUNITY:</strong> Position and impression thresholds indicate a potential expansion-review opportunity.</li><li><strong>STRONG_RANKING_PROTECTION:</strong> Strong position and acceptable peer-relative CTR indicate a page worth protecting.</li></ul>
+<h3>Refresh eligibility and safeguards</h3>
+<p>Older content is not necessarily declining content. Refresh review should consider update history, impressions, clicks, CTR relative to comparable pages, search position and current relevance. The executed Week 4 baseline produced no <code>REVIEW_FOR_REFRESH</code> recommendations; therefore, this study does not claim that content decay was established or that refreshing pages would improve performance.</p>
+<p>Analysts should consider business value, review effort, evidence strength, implementation risk and maintenance cost. The system must not automatically publish, modify, delete, prune, redirect or change URLs. Human reviewers retain final decision-making responsibility. Suggested monitoring includes weekly data-quality checks, monthly action-distribution reviews and quarterly model assessments; retraining should require evidence of drift, new labels or sustained performance deterioration.</p>
+</section>
+
+<section id="reproducibility"><h2>7. Reproducibility</h2>
+<p>The analysis was developed using Python and Jupyter Notebook. The notebooks and supporting workflow are maintained in the <a href="https://github.com/hgsuresh62/flyrank-ml-internship">FlyRank ML Internship research repository</a>.</p>
+<table><thead><tr><th>Software / library</th><th>Version</th></tr></thead><tbody><tr><td>Python</td><td>3.12.10</td></tr><tr><td>pandas</td><td>3.1.0</td></tr><tr><td>NumPy</td><td>2.5.4</td></tr><tr><td>scikit-learn</td><td>1.9.1</td></tr><tr><td>Matplotlib</td><td>3.11.2</td></tr></tbody></table>
+<p>Random states were fixed at 42 in the relevant experiments. Reproduction requires authorised access to the specified FlyRank warehouse release and the required dependencies. The warehouse itself is not reproduced in the public repository because it contains anonymised production-derived data.</p>
+</section>
+
+<section id="acknowledgments"><h2>8. Acknowledgments and data credit</h2>
+<p>This research was conducted as part of the FlyRank AI Machine Learning Internship. The authors acknowledge FlyRank for providing the anonymised internship data and the opportunity to investigate content performance analysis, machine learning and evidence-based SEO prioritisation.</p>
+<p><strong><a href="https://flyrank.ai">Built on the FlyRank ML Internship dataset</a></strong>.</p>
+<p class="note">The analyses and interpretations presented here are the authors’ own. Findings are observational and intended for human-reviewed decision support.</p>
+</section>
+
+<div class="footer"><p>Research project · Refresh / Content Opportunity Scoring · FlyRank AI Machine Learning Internship</p><p><a href="https://github.com/hgsuresh62/flyrank-ml-internship">Source notebooks and project repository</a></p></div>
+</main>
+</body>
+</html>
